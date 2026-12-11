@@ -1,4 +1,7 @@
+# Build artifacts / packaged distributions
 /target
+/dist
+/rust-discord-clone-windows-x64.zip
 /data
 *.db
 *.db-journal

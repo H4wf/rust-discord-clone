@@ -1,12 +1,12 @@
 //! Desktop client configuration: the HTTP and WebSocket endpoints of the server.
 //!
-//! The user enters a base URL such as `http://127.0.0.1:3000`. The client
-//! derives the WebSocket endpoint (`ws://127.0.0.1:3000/ws`) so the same value
+//! The user enters a base URL such as `http://127.0.0.1:8080`. The client
+//! derives the WebSocket endpoint (`ws://127.0.0.1:8080/ws`) so the same value
 //! works for both transports; a `ws://`/`wss://` URL is accepted too and the
 //! HTTP origin is derived from it.
 
 /// Default local server URL used by the desktop client.
-pub const DEFAULT_SERVER_URL: &str = "http://127.0.0.1:3000";
+pub const DEFAULT_SERVER_URL: &str = "http://127.0.0.1:8080";
 
 /// Default maximum message length, matching the server's default. The server
 /// remains the authority; this only stops the UI from sending absurd input.
@@ -15,7 +15,7 @@ pub const DEFAULT_MAX_MESSAGE_LENGTH: usize = 2_000;
 /// Endpoints and limits for one client session.
 #[derive(Debug, Clone)]
 pub struct ClientConfig {
-    /// HTTP base URL, without a trailing slash, e.g. `http://127.0.0.1:3000`.
+    /// HTTP base URL, without a trailing slash, e.g. `http://127.0.0.1:8080`.
     pub server_url: String,
     /// WebSocket URL, including the `/ws` path.
     pub ws_url: String,
@@ -51,7 +51,7 @@ impl ClientConfig {
 
         Self::new(&raw).unwrap_or_else(|_| Self {
             server_url: DEFAULT_SERVER_URL.to_string(),
-            ws_url: "ws://127.0.0.1:3000/ws".to_string(),
+            ws_url: "ws://127.0.0.1:8080/ws".to_string(),
             max_message_length: DEFAULT_MAX_MESSAGE_LENGTH,
         })
     }
@@ -66,11 +66,11 @@ impl ClientConfig {
 fn split_endpoints(input: &str) -> Result<(String, String), String> {
     let trimmed = input.trim().trim_end_matches('/');
     if trimmed.is_empty() {
-        return Err("Enter a server URL such as http://127.0.0.1:3000".to_string());
+        return Err("Enter a server URL such as http://127.0.0.1:8080".to_string());
     }
 
     let (scheme, rest) = trimmed.split_once("://").ok_or_else(|| {
-        "Include a scheme in the server URL, e.g. http://127.0.0.1:3000".to_string()
+        "Include a scheme in the server URL, e.g. http://127.0.0.1:8080".to_string()
     })?;
 
     if rest.is_empty() {
@@ -119,9 +119,9 @@ mod tests {
 
     #[test]
     fn http_url_gets_default_websocket_path() {
-        let config = ClientConfig::new("http://127.0.0.1:3000").expect("valid URL");
-        assert_eq!(config.server_url, "http://127.0.0.1:3000");
-        assert_eq!(config.ws_url, "ws://127.0.0.1:3000/ws");
+        let config = ClientConfig::new("http://127.0.0.1:8080").expect("valid URL");
+        assert_eq!(config.server_url, "http://127.0.0.1:8080");
+        assert_eq!(config.ws_url, "ws://127.0.0.1:8080/ws");
     }
 
     #[test]
@@ -147,6 +147,6 @@ mod tests {
 
     #[test]
     fn missing_scheme_is_rejected() {
-        assert!(ClientConfig::new("127.0.0.1:3000").is_err());
+        assert!(ClientConfig::new("127.0.0.1:8080").is_err());
     }
 }

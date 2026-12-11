@@ -29,7 +29,7 @@ pub fn draw(app: &mut App, ctx: &egui::Context) {
 
             ui.add_space(14.0);
             ui.label(
-                egui::RichText::new("Local demo server · http://127.0.0.1:3000")
+                egui::RichText::new("Local demo server · http://127.0.0.1:8080")
                     .size(11.0)
                     .color(theme::TEXT_FAINT),
             );
@@ -85,7 +85,7 @@ fn draw_card(app: &mut App, ui: &mut egui::Ui) {
         );
         ui.add(
             egui::TextEdit::singleline(&mut app.auth.server_url)
-                .hint_text("http://127.0.0.1:3000")
+                .hint_text("http://127.0.0.1:8080")
                 .font(egui::TextStyle::Body)
                 .desired_width(f32::INFINITY),
         );
