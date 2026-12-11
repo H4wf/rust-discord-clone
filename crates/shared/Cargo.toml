@@ -1,0 +1,14 @@
+[package]
+name = "discord-shared"
+version.workspace = true
+edition.workspace = true
+description = "Domain models and the WebSocket protocol shared by the Discord clone server and client"
+
+[dependencies]
+bitflags.workspace = true
+chrono.workspace = true
+serde.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

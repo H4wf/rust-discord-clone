@@ -1,0 +1,28 @@
+[package]
+name = "discord-server"
+version.workspace = true
+edition.workspace = true
+description = "Axum + SQLx backend for the Discord clone"
+
+[dependencies]
+argon2.workspace = true
+discord-shared.workspace = true
+jsonwebtoken = "9"
+axum = { workspace = true, features = ["ws"] }
+dotenvy.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+rand_core = { version = "0.6", features = ["getrandom"] }
+dashmap.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite.workspace = true
+tower = { version = "0.5", features = ["util"] }

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/shared", "crates/server", "crates/client"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+argon2 = "0.5"
+axum = "0.8"
+bitflags = "2"
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6"
+discord-shared = { path = "crates/shared" }
+dotenvy = "0.15"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate"] }
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = "0.21"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["serde", "v4"] }
